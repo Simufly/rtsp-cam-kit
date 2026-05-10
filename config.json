@@ -1,0 +1,26 @@
+﻿{
+    "streams": [
+        {
+            "name": "Big Buck Bunny",
+            "url": "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov",
+            "username": "",
+            "password": "",
+            "enabled": true
+        },
+        {
+            "name": "Sample Stream 2",
+            "url": "rtsp://localhost:8554/stream",
+            "username": "",
+            "password": "",
+            "enabled": false
+        }
+    ],
+    "window": {
+        "default_width": 640,
+        "default_height": 480,
+        "fps_display": true
+    },
+    "logging": {
+        "level": "INFO"
+    }
+}
