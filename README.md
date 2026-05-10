@@ -5,7 +5,8 @@ A multi-instance RTSP real-time video display application with OBS Studio integr
 ## Features
 
 - **Multi-stream support**: Display multiple RTSP streams simultaneously in a grid layout
-- **External configuration**: All streams, URLs, and credentials managed via `config.json`
+- **Multi-instance**: Run multiple independent windows with different configurations
+- **External configuration**: All streams, URLs, and credentials managed via JSON config files
 - **OBS Studio integration**: Designed for window capture by OBS Virtual Camera
 - **Minimized operation**: Continues streaming when window is minimized (for virtual camera capture)
 - **Real-time FPS display**: Shows live frame rate for each stream
@@ -16,21 +17,26 @@ A multi-instance RTSP real-time video display application with OBS Studio integr
 ```
 rtsp-cam-kit/
   main.py              # Application entry point
+  multi_instance.py    # Multi-instance window spawning support
   main_window.py       # Main application window (PyQt5)
   stream_widget.py     # Individual RTSP stream display widget
   config_loader.py     # Configuration file parser
   virtual_camera.py    # Virtual camera utilities for OBS integration
-  config.json          # External configuration file
+  config.json          # Default configuration file
   requirements.txt     # Python dependencies
+  test_stream.py       # Configuration and unit tests
   README.md            # This file
 ```
 
 ### Components
 
-- **config_loader.py**: Loads and parses `config.json`, provides `AppConfig`, `StreamConfig`, `WindowConfig` classes
-- **stream_widget.py**: Qt widget that captures and displays a single RTSP stream using OpenCV
-- **main_window.py**: Main window with grid layout, menu bar, status bar, and stream management
-- **virtual_camera.py**: Utilities for OBS virtual camera integration on Windows
+| File | Description |
+|------|-------------|
+| `config_loader.py` | Loads and parses JSON config, provides `AppConfig`, `StreamConfig`, `WindowConfig` classes |
+| `stream_widget.py` | Qt widget that captures and displays a single RTSP stream using OpenCV |
+| `main_window.py` | Main window with grid layout, menu bar, status bar, and stream management |
+| `virtual_camera.py` | Utilities for OBS virtual camera integration on Windows |
+| `multi_instance.py` | Support for spawning multiple independent application windows |
 
 ## Installation
 
@@ -83,11 +89,35 @@ Edit `config.json` to add your RTSP streams:
 
 ## Usage
 
+### Single Instance
+
 ```bash
 python main.py
 ```
 
-## Testing with Public Streams
+### Multiple Instances
+
+```bash
+python multi_instance.py -c config_indoor.json -t "Indoor Cameras"
+python multi_instance.py -c config_outdoor.json -t "Outdoor Cameras"
+```
+
+### Command Line Options
+
+| Option | Description |
+|--------|-------------|
+| `-c, --config` | Path to config file (default: config.json) |
+| `-t, --title` | Custom window title |
+
+## Testing
+
+Run the test suite:
+
+```bash
+python test_stream.py
+```
+
+### Public RTSP Test Streams
 
 The default `config.json` includes the Big Buck Bunny test stream:
 
@@ -136,29 +166,6 @@ For mobile platforms, consider:
 - **Kivy**: Python-based UI framework
 - **Native apps**: iOS/Android RTSP players with native camera APIs
 
-## Development
-
-### Running from Source
-
-```bash
-git clone <repository>
-cd rtsp-cam-kit
-pip install -r requirements.txt
-python main.py
-```
-
-### Project Structure
-
-```
-rtsp-cam-kit/
-  main.py           - Entry point
-  main_window.py   - Main window class
-  stream_widget.py - Stream display widget
-  config_loader.py - Config parser
-  virtual_camera.py - OBS integration utilities
-  config.json      - Stream configuration
-```
-
 ## Troubleshooting
 
 ### Stream fails to connect
@@ -178,10 +185,9 @@ rtsp-cam-kit/
 ### High CPU usage
 
 - Reduce number of simultaneous streams
-- Lower resolution in `config.json`
+- Lower resolution in config.json
 - Use hardware-accelerated decoding if available
 
 ## License
 
 MIT License
-
